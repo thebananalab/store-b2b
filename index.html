@@ -128,8 +128,8 @@ textarea.in{min-height:90px;resize:vertical}
       <p style="margin:22px 0 0;font-weight:700">Laura Rosa Diaz<br>+34 604 18 79 94<br><a href="mailto:thebananalab.ai@gmail.com">thebananalab.ai@gmail.com</a></p>
       <img class="hop" src="assets/banana-salta.gif" alt="Banana pixel art saltando" width="260" height="248">
     </div>
-    <form id="lead" aria-label="Pedir presupuesto">
-      <label>Nombre<input class="in" id="nombre" name="nombre" type="text" autocomplete="name" required></label>
+    <form id="lead" action="https://formspree.io/f/xoewlzwd" method="POST" aria-label="Pedir presupuesto">
+      <label>Nombre<input type="hidden" name="_subject" value="Nuevo presupuesto evento · Banana Lab"><input class="in" id="nombre" name="nombre" type="text" autocomplete="name" required></label>
       <label>Email<input class="in" id="email" name="email" type="email" autocomplete="email" required></label>
       <label class="full">Empresa o evento<input class="in" id="empresa" name="empresa" type="text" required></label>
       <label>Fecha del evento<input class="in" id="fecha" name="fecha" type="text" placeholder="p. ej. 15 de marzo"></label>
@@ -146,14 +146,19 @@ textarea.in{min-height:90px;resize:vertical}
 </footer>
 
 <script>
-const form=document.getElementById('lead'),msg=document.getElementById('msg');
-form.addEventListener('submit',e=>{
+const form=document.getElementById('lead'),msg=document.getElementById('msg'),btn=document.getElementById('send');
+const ENDPOINT='https://formspree.io/f/xoewlzwd';
+form.addEventListener('submit',async e=>{
   e.preventDefault();
-  const d=Object.fromEntries(new FormData(form).entries());
-  const body=`Nombre: ${d.nombre}\nEmail: ${d.email}\nEmpresa/evento: ${d.empresa}\nFecha: ${d.fecha||'-'}\nPiezas: ${d.piezas||'-'}\nIdea: ${d.idea||'-'}`;
-  const url='mailto:thebananalab.ai@gmail.com?subject='+encodeURIComponent('Presupuesto evento: '+d.empresa)+'&body='+encodeURIComponent(body);
-  msg.textContent='Se abrirá tu correo con el mensaje listo. Pulsa enviar. Si no se abre, escríbenos a thebananalab.ai@gmail.com.';
-  location.href=url;
+  btn.disabled=true;msg.textContent='Enviando…';
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
+    if(r.ok){form.reset();msg.textContent='¡Recibido! Te respondemos en 24-48 h laborables.';}
+    else throw new Error('x');
+  }catch(err){
+    msg.textContent='No se pudo enviar. Escríbenos a thebananalab.ai@gmail.com y lo vemos.';
+  }
+  btn.disabled=false;
 });
 </script>
 </body>
