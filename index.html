@@ -72,33 +72,69 @@ header img{height:42px;width:auto;display:block}
 
 <style>
 .ej{padding:70px 0}
-.ej .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px}
-.ej figure{margin:0}
-.ej img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#f2f2f2}
-.ej figcaption{margin-top:8px}
 .ej h2{font-size:clamp(40px,6vw,84px)}
-.ej .pf{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.ej .pf figure{background:#f2f2f2;display:flex;flex-direction:column}
-.ej .pf img{aspect-ratio:auto;height:auto;object-fit:contain;background:transparent;mix-blend-mode:multiply}
-.ej .pf figcaption{padding:2px 12px 12px}
-.ej h3{font-size:clamp(30px,4.2vw,56px);margin-top:64px}
-@media (max-width:820px){.ej .pf{grid-template-columns:1fr 1fr;gap:10px}}
+.ej .lead{font-size:17px;font-weight:600;max-width:520px;margin:22px 0 0}
+.ej .g{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:34px}
+.pz{background:#f2f2f2;margin:0;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pz .st{position:relative;aspect-ratio:4/5;overflow:hidden}
+.pz .st img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transition:opacity .35s ease}
+.pz .st img.on{opacity:1}
+.pz figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 16px 16px}
+.pz .sw{display:flex;gap:8px}
+.pz .sw button{width:22px;height:22px;border-radius:50%;border:1px solid var(--ink);padding:0;cursor:pointer;transition:transform .15s}
+.pz .sw button.on{box-shadow:0 0 0 2px #f2f2f2,0 0 0 3px var(--ink)}
+.pz .sw button:hover{transform:scale(1.15)}
+.pz .sw button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pz[data-name="Soporte Ojitos"] .st img{transform:scale(1.3)}
+@media (max-width:620px){.ej .g{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pz .st img{transition:none}}
 </style>
 <section class="ej">
   <div class="w">
     <h2 class="mega">Un ejemplo:<br>el mismo diseño,<br>tus colores</h2>
+    <p class="lead">Pasa el ratón por encima (o toca la pieza) y mira cómo cambia de color.</p>
     <div class="g">
-      <figure><img src="assets/soporte-ojos-verde.jpg" alt="Soporte para portátil impreso en 3D, tubo ondulado verde con ojitos" loading="lazy"><figcaption class="sm">Soporte Ojitos · verde</figcaption></figure>
-      <figure><img src="assets/soporte-ojos-rosa.jpg" alt="El mismo soporte en color rosa" loading="lazy"><figcaption class="sm">Soporte Ojitos · rosa</figcaption></figure>
-      <figure><img src="assets/soporte-ojos-lila.jpg" alt="El mismo soporte en color lila" loading="lazy"><figcaption class="sm">Soporte Ojitos · lila</figcaption></figure>
-    </div>
-    <h3 class="mega">Otra pieza:<br>portaretratos</h3>
-    <div class="pf">
-      <figure><img src="assets/portaretrato-menta.jpg" alt="Portaretrato impreso en 3D con base ondulada en verde menta y una foto de dos amigas" loading="lazy" width="720" height="1055"><figcaption class="sm">Portaretrato · menta</figcaption></figure>
-      <figure><img src="assets/portaretrato-turquesa.jpg" alt="El mismo portaretrato con base ondulada en turquesa" loading="lazy" width="720" height="1055"><figcaption class="sm">Portaretrato · turquesa</figcaption></figure>
+      <figure class="pz" data-name="Soporte Ojitos">
+        <div class="st">
+          <img src="assets/soporte-ojos-verde.jpg" alt="Soporte para portátil impreso en 3D, tubo ondulado con ojitos, en verde" data-color="verde" data-hex="#B9DE9A" width="420" height="420">
+          <img src="assets/soporte-ojos-rosa.jpg" alt="El mismo soporte con ojitos en rosa" data-color="rosa" data-hex="#F7B4CF" width="420" height="420" loading="lazy">
+          <img src="assets/soporte-ojos-lila.jpg" alt="El mismo soporte con ojitos en lila" data-color="lila" data-hex="#8B5FD6" width="420" height="420" loading="lazy">
+        </div>
+        <figcaption><span class="sm cap"></span><span class="sw"></span></figcaption>
+      </figure>
+      <figure class="pz" data-name="Portaretrato">
+        <div class="st">
+          <img src="assets/portaretrato-menta.jpg" alt="Portaretrato impreso en 3D con base ondulada en verde menta" data-color="menta" data-hex="#B8F0A0" width="720" height="1055">
+          <img src="assets/portaretrato-turquesa.jpg" alt="El mismo portaretrato con base ondulada en turquesa" data-color="turquesa" data-hex="#3CC7BD" width="720" height="1055" loading="lazy">
+        </div>
+        <figcaption><span class="sm cap"></span><span class="sw"></span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
+<script>
+document.querySelectorAll('.pz').forEach(function(pz){
+  var imgs=[].slice.call(pz.querySelectorAll('.st img')),cap=pz.querySelector('.cap'),sw=pz.querySelector('.sw'),cur=0,btns=[];
+  function show(i){
+    cur=i;
+    imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});
+    btns.forEach(function(b,k){b.classList.toggle('on',k===i)});
+    cap.textContent=pz.dataset.name+' · '+imgs[i].dataset.color;
+  }
+  imgs.forEach(function(im,k){
+    var b=document.createElement('button');b.type='button';
+    b.style.background=im.dataset.hex;b.setAttribute('aria-label',pz.dataset.name+' en '+im.dataset.color);
+    b.addEventListener('mouseenter',function(){show(k)});
+    b.addEventListener('focus',function(){show(k)});
+    b.addEventListener('click',function(e){e.stopPropagation();show(k)});
+    sw.appendChild(b);btns.push(b);
+  });
+  pz.addEventListener('mouseenter',function(){imgs.forEach(function(im){im.loading='eager'});if(matchMedia('(hover:hover)').matches)show(1)});
+  pz.addEventListener('mouseleave',function(){if(matchMedia('(hover:hover)').matches)show(0)});
+  pz.addEventListener('click',function(){show((cur+1)%imgs.length)});
+  show(0);
+});
+</script>
 
 <style>
 .steps{border-top:1px solid var(--line);padding:60px 0 70px}
