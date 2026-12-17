@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" hreflang="es" href="https://bananalab.store/">
+<link rel="alternate" hreflang="en" href="https://bananalab.store/en/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -29,6 +31,10 @@ a{color:inherit}
 <style>
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
 header img{height:42px;width:auto;display:block}
+.hr{display:flex;align-items:center;gap:18px}
+.lang{display:flex;gap:10px;font-size:11px;font-weight:700;text-transform:uppercase}
+.lang a{text-decoration:none;opacity:.45;padding-bottom:2px;border-bottom:2px solid transparent}
+.lang a[aria-current]{opacity:1;border-bottom-color:var(--ink)}
 .hero{position:relative;border-top:1px solid var(--line);overflow:hidden;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:120px 120px}
 .hero .in-w{padding-top:56px;padding-bottom:70px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
 .hero h1{font-size:clamp(64px,10.5vw,150px)}
@@ -39,7 +45,7 @@ header img{height:42px;width:auto;display:block}
 </style>
 <header class="w">
   <a href="#top" aria-label="Banana Lab"><img src="assets/logo-banana-lab.svg" alt="Banana Lab"></a>
-  <a class="btn" href="#contacto">Pedir presupuesto</a>
+  <div class="hr"><nav class="lang" aria-label="Idioma"><a href="/" hreflang="es" aria-current="page">ES</a><a href="/en/" hreflang="en" lang="en">EN</a></nav><a class="btn" href="#contacto">Pedir presupuesto</a></div>
 </header>
 <section class="hero" id="top">
   <div class="w in-w">
