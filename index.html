@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banana Lab · Regalos 3D para empresas y eventos</title>
+<meta name="claude:search" content="Landing de Banana Lab, un pequeño laboratorio de impresión 3D, para empresas y eventos. Explica los regalos personalizados impresos en 3D (logo, mascota o tema del evento) y ofrece un formulario para pedir presupuesto. Estilo editorial con tipografía negra enorme, cuadrícula y colores pastel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E0E0E;--line:rgba(14,14,14,.14);--pink:#F7B4C4;--blue:#A9C8F2;--peach:#F5C59C;--sage:#CBDDA0;--lilac:#CDBDE8;--pinkbg:#FFEFEF}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:'Inter Tight',sans-serif;font-size:15px;line-height:1.45}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 28px}
+.mega{font-weight:900;letter-spacing:-.055em;line-height:.84;margin:0;text-transform:uppercase}
+.sm{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.2px}
+.btn{display:inline-block;background:var(--ink);color:#fff;font:inherit;font-size:12px;font-weight:700;text-decoration:none;padding:12px 20px;border:0;cursor:pointer;text-transform:uppercase;letter-spacing:.2px}
+.btn:focus-visible,.in:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+header img{height:42px;width:auto;display:block}
+.hero{position:relative;border-top:1px solid var(--line);overflow:hidden;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:120px 120px}
+.hero .in-w{padding-top:56px;padding-bottom:70px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(64px,10.5vw,150px)}
+.hero p{font-size:19px;font-weight:600;line-height:1.25;max-width:470px;margin:26px 0 24px}
+.hero .art{position:relative;display:flex;justify-content:center}
+.hero .art img{width:min(100%,400px);height:auto;display:block}
+@media (max-width:820px){.hero .in-w{grid-template-columns:1fr}.hero .art{order:-1}.hero .art img{width:200px}}
+</style>
+<header class="w">
+  <a href="#top" aria-label="Banana Lab"><img src="assets/logo-banana-lab.svg" alt="Banana Lab"></a>
+  <a class="btn" href="#contacto">Pedir presupuesto</a>
+</header>
+<section class="hero" id="top">
+  <div class="w in-w">
+    <div>
+      <span class="sm" style="background:var(--ink);color:#fff;padding:3px 8px">Para empresas y eventos</span>
+      <h1 class="mega" style="margin-top:18px">Regalos<br>que se<br>quedan</h1>
+      <p>Piezas impresas en 3D con tu logo, tu mascota o el tema del día. Divertidas, coloridas y hechas capa a capa, desde 20 unidades.</p>
+      <a class="btn" href="#contacto">Cuéntanos tu evento →</a>
+    </div>
+    <div class="art"><img src="assets/impresora-pixel.png" alt="Ilustración pixel art de una impresora 3D imprimiendo una banana sonriente" style="image-rendering:pixelated"></div>
+  </div>
+</section>
+
+<style>
+.what{background:var(--pinkbg);padding:70px 0}
+.what .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:34px}
+.card{background:#fff;padding:22px 22px 26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.card b{font-size:26px;font-weight:900;letter-spacing:-.04em;line-height:1;text-transform:uppercase}
+.card p{margin:14px 0 0;font-size:14px}
+.card .n{font-size:11px;font-weight:600}
+.what h2{font-size:clamp(40px,6vw,84px)}
+</style>
+<section class="what" id="que-hacemos">
+  <div class="w">
+    <h2 class="mega">Qué hacemos<br>por tu equipo</h2>
+    <div class="g">
+      <div class="card" style="border-top:6px solid var(--pink)"><span class="n">(01)</span><div><b>Con tu marca</b><p>Tu logo o tu mascota convertidos en objeto: llaveros, imanes, soportes de escritorio y más.</p></div></div>
+      <div class="card" style="border-top:6px solid var(--blue)"><span class="n">(02)</span><div><b>Colores a medida</b><p>Elegimos contigo los colores de tu marca o del evento. Cada pieza sale de la impresora con sus capas a la vista.</p></div></div>
+      <div class="card" style="border-top:6px solid var(--sage)"><span class="n">(03)</span><div><b>Desde 20 piezas</b><p>Para una fiesta de empresa, un congreso, una activación o un regalo de bienvenida. Tirada pequeña, sin complicaciones.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ej{padding:70px 0}
+.ej .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px}
+.ej figure{margin:0}
+.ej img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#f2f2f2}
+.ej figcaption{margin-top:8px}
+.ej h2{font-size:clamp(40px,6vw,84px)}
+</style>
+<section class="ej">
+  <div class="w">
+    <h2 class="mega">Un ejemplo:<br>el mismo diseño,<br>tus colores</h2>
+    <div class="g">
+      <figure><img src="assets/soporte-ojos-verde.jpg" alt="Soporte para portátil impreso en 3D, tubo ondulado verde con ojitos" loading="lazy"><figcaption class="sm">Soporte Ojitos · verde</figcaption></figure>
+      <figure><img src="assets/soporte-ojos-rosa.jpg" alt="El mismo soporte en color rosa" loading="lazy"><figcaption class="sm">Soporte Ojitos · rosa</figcaption></figure>
+      <figure><img src="assets/soporte-ojos-lila.jpg" alt="El mismo soporte en color lila" loading="lazy"><figcaption class="sm">Soporte Ojitos · lila</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{border-top:1px solid var(--line);padding:60px 0 70px}
+.steps ol{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+.steps li{border-top:2px solid var(--ink);padding-top:12px}
+.steps li b{display:block;font-size:22px;font-weight:900;letter-spacing:-.04em;text-transform:uppercase;margin:6px 0}
+.steps h2{font-size:clamp(40px,6vw,84px)}
+</style>
+<section class="steps">
+  <div class="w">
+    <h2 class="mega">Cómo<br>funciona</h2>
+    <ol>
+      <li><span class="sm">Paso 1</span><b>Nos cuentas</b>Tu evento, la fecha y cuántas personas sois.</li>
+      <li><span class="sm">Paso 2</span><b>Diseñamos</b>Te enviamos una propuesta con tu logo o tu idea.</li>
+      <li><span class="sm">Paso 3</span><b>Imprimimos</b>Hacemos las piezas capa a capa y te las entregamos a tiempo.</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+#contacto{background:var(--blue);padding:70px 0 80px}
+#contacto .in-w{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:start}
+#contacto .in-w>div:first-child{position:relative;min-height:520px}
+.hop{position:absolute;right:-10px;bottom:-30px;width:clamp(200px,24vw,300px);height:auto;image-rendering:pixelated;pointer-events:none}
+#contacto h2{font-size:clamp(48px,7vw,104px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;background:#fff;padding:28px}
+label{font-size:11px;font-weight:600;text-transform:uppercase}
+.full{grid-column:1/-1}
+.in{font:inherit;font-size:15px;text-transform:none;width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:8px 0;min-height:42px;border-radius:0}
+textarea.in{min-height:90px;resize:vertical}
+#msg{grid-column:1/-1;font-size:13px;font-weight:600}
+@media (max-width:820px){#contacto .in-w{grid-template-columns:1fr}form{grid-template-columns:1fr}#contacto .in-w>div:first-child{min-height:0;padding-bottom:210px}.hop{right:auto;left:0;bottom:-20px;width:200px}}
+</style>
+<section id="contacto">
+  <div class="w in-w">
+    <div>
+      <h2 class="mega">Hablemos<br>de tu<br>evento</h2>
+      <p style="font-size:17px;font-weight:600;max-width:380px;margin:22px 0 0">Cuéntanos qué necesitas y te respondemos con un presupuesto. Sin compromiso.</p>
+      <p style="margin:22px 0 0;font-weight:700">Laura Rosa Diaz<br>+34 604 18 79 94<br><a href="mailto:thebananalab.ai@gmail.com">thebananalab.ai@gmail.com</a></p>
+      <img class="hop" src="assets/banana-salta.gif" alt="Banana pixel art saltando" width="260" height="248">
+    </div>
+    <form id="lead" aria-label="Pedir presupuesto">
+      <label>Nombre<input class="in" id="nombre" name="nombre" type="text" autocomplete="name" required></label>
+      <label>Email<input class="in" id="email" name="email" type="email" autocomplete="email" required></label>
+      <label class="full">Empresa o evento<input class="in" id="empresa" name="empresa" type="text" required></label>
+      <label>Fecha del evento<input class="in" id="fecha" name="fecha" type="text" placeholder="p. ej. 15 de marzo"></label>
+      <label>Nº de piezas (mín. 20)<input class="in" id="piezas" name="piezas" type="text" inputmode="numeric"></label>
+      <label class="full">Tu idea<textarea class="in" id="idea" name="idea" placeholder="Logo, mascota, colores, qué tipo de pieza…"></textarea></label>
+      <div class="full"><button class="btn" type="submit" id="send">Pedir presupuesto →</button></div>
+      <div id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="w" style="padding-top:26px;padding-bottom:30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <span class="sm">© 2026 Banana Lab</span><span class="sm">Hecho capa a capa</span>
+</footer>
+
+<script>
+const form=document.getElementById('lead'),msg=document.getElementById('msg');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(form).entries());
+  const body=`Nombre: ${d.nombre}\nEmail: ${d.email}\nEmpresa/evento: ${d.empresa}\nFecha: ${d.fecha||'-'}\nPiezas: ${d.piezas||'-'}\nIdea: ${d.idea||'-'}`;
+  const url='mailto:thebananalab.ai@gmail.com?subject='+encodeURIComponent('Presupuesto evento: '+d.empresa)+'&body='+encodeURIComponent(body);
+  msg.textContent='Se abrirá tu correo con el mensaje listo. Pulsa enviar. Si no se abre, escríbenos a thebananalab.ai@gmail.com.';
+  location.href=url;
+});
+</script>
+</body>
+</html>
