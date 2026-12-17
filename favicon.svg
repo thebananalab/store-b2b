@@ -1,0 +1,9 @@
+<svg width="152" height="152" viewBox="20 20 152 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="152" height="152" transform="translate(20 20)" fill="#B5CCFF"/>
+<g clip-path="url(#bl_clip)">
+<path d="M50.5 109H70V99.25H83V89.5H96V76.5H102.5V63.5H109V50.5H128.5V63.5H135V83H141.5V115.5H135V128.5H122V135H109V141.5H70V135H57V128.5H50.5V109Z" fill="#111214"/>
+<path d="M57 115.5H76.5V105.75H89.5V96H102.5V83H109V70H115.5V63.5H122V70H128.5V89.5H135V109H128.5V122H115.5V128.5H102.5V135H76.5V128.5H63.5V122H57V115.5Z" fill="#FFDD00"/>
+<path d="M63.5 122H89.5V115.5H109V109H122V96H128.5V89.5H135V109H128.5V122H115.5V128.5H102.5V135H76.5V128.5H63.5V122Z" fill="#FFB900"/>
+</g>
+<defs><clipPath id="bl_clip"><rect width="117" height="117" fill="white" transform="translate(37.5 37.5)"/></clipPath></defs>
+</svg>
