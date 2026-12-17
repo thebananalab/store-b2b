@@ -77,6 +77,12 @@ header img{height:42px;width:auto;display:block}
 .ej img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#f2f2f2}
 .ej figcaption{margin-top:8px}
 .ej h2{font-size:clamp(40px,6vw,84px)}
+.ej .pf{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.ej .pf figure{background:#f2f2f2;display:flex;flex-direction:column}
+.ej .pf img{aspect-ratio:auto;height:auto;object-fit:contain;background:transparent;mix-blend-mode:multiply}
+.ej .pf figcaption{padding:2px 12px 12px}
+.ej h3{font-size:clamp(30px,4.2vw,56px);margin-top:64px}
+@media (max-width:820px){.ej .pf{grid-template-columns:1fr 1fr;gap:10px}}
 </style>
 <section class="ej">
   <div class="w">
@@ -85,6 +91,11 @@ header img{height:42px;width:auto;display:block}
       <figure><img src="assets/soporte-ojos-verde.jpg" alt="Soporte para portátil impreso en 3D, tubo ondulado verde con ojitos" loading="lazy"><figcaption class="sm">Soporte Ojitos · verde</figcaption></figure>
       <figure><img src="assets/soporte-ojos-rosa.jpg" alt="El mismo soporte en color rosa" loading="lazy"><figcaption class="sm">Soporte Ojitos · rosa</figcaption></figure>
       <figure><img src="assets/soporte-ojos-lila.jpg" alt="El mismo soporte en color lila" loading="lazy"><figcaption class="sm">Soporte Ojitos · lila</figcaption></figure>
+    </div>
+    <h3 class="mega">Otra pieza:<br>portaretratos</h3>
+    <div class="pf">
+      <figure><img src="assets/portaretrato-menta.jpg" alt="Portaretrato impreso en 3D con base ondulada en verde menta y una foto de dos amigas" loading="lazy" width="720" height="1055"><figcaption class="sm">Portaretrato · menta</figcaption></figure>
+      <figure><img src="assets/portaretrato-turquesa.jpg" alt="El mismo portaretrato con base ondulada en turquesa" loading="lazy" width="720" height="1055"><figcaption class="sm">Portaretrato · turquesa</figcaption></figure>
     </div>
   </div>
 </section>
