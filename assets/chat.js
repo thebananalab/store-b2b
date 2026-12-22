@@ -52,6 +52,7 @@
 .bc img{image-rendering:pixelated;display:block}
 .bc-fab img{height:150px;width:auto;margin:0 -10px -10px;image-rendering:pixelated}
 .bc-fab:hover span{background:var(--blue);color:var(--ink)}
+.bc-fab.bc-off{visibility:hidden}
 .bc-fab[hidden],.bc[hidden]{display:none}
 .bc{position:fixed;right:20px;bottom:20px;z-index:51;color-scheme:light;width:390px;height:min(640px,calc(100dvh - 40px));display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);font:15px/1.4 'Inter Tight',sans-serif;color:var(--ink)}
 .bc-top{position:relative;display:flex;align-items:flex-end;gap:14px;background:var(--lilac);padding:12px 12px 0 16px;border-bottom:2px solid var(--ink)}
@@ -114,6 +115,7 @@
   box.setAttribute('aria-label', T.title);
   document.body.append(fab, box);
 
+  const shortForm = document.querySelector('details.corto');
   const history = [];
   let busy = false, card = null, filled = {}, chips = null, opener = fab, sent = false;
 
@@ -145,6 +147,7 @@
 
   function goToForm() {
     close();
+    if (shortForm) shortForm.open = true;
     document.getElementById('contacto').scrollIntoView();
     document.getElementById('nombre').focus({ preventScroll: true });
   }
@@ -261,7 +264,31 @@
   fab.addEventListener('click', () => open(fab));
   closeBtn.addEventListener('click', close);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
-  document.querySelectorAll('[data-chat]').forEach(b => b.addEventListener('click', () => open(b)));
+  // Enlaces y botones de la página: abren el chat y, si llevan texto en data-chat, lo mandan.
+  document.querySelectorAll('[data-chat]').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault();
+    open(b);
+    send(b.dataset.chat);
+  }));
+  // Banana es la forma principal de pedir presupuesto. Sin este script se ve solo el formulario.
+  const start = document.querySelector('[data-chat-form]');
+  if (start) {
+    start.hidden = false;
+    if (shortForm) shortForm.open = false;
+    const field = start.querySelector('textarea');
+    start.addEventListener('submit', e => {
+      e.preventDefault();
+      open(start.querySelector('[type=submit]'));
+      if (busy) return;
+      send(field.value);
+      field.value = '';
+    });
+    field.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); start.requestSubmit(); }
+    });
+    // Con la zona de contacto a la vista el botón flotante sobra.
+    new IntersectionObserver(([e]) => fab.classList.toggle('bc-off', e.isIntersecting), { threshold: 0.3 }).observe(start.closest('section'));
+  }
   bar.addEventListener('submit', e => {
     e.preventDefault();
     if (busy) return;
