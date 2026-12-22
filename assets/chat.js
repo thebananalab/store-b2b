@@ -2,32 +2,35 @@
 (function () {
   const es = document.documentElement.lang !== 'en';
   const T = es ? {
-    open: '¿Hablamos?', title: 'Banana Bot', sub: 'Asistente automático', close: 'Cerrar chat',
-    hello: '¡Hola! Soy el asistente automático de Banana Lab Prints. Cuéntame qué tienes en mente y preparo tu solicitud de presupuesto para Rose.',
+    open: 'Habla con Banana', title: 'Banana', sub: 'Empleada nº 1, en periodo de prueba', tag: 'Asistente con IA', close: 'Cerrar chat',
+    hello: 'Hola, soy Banana, empleada nº 1 de Banana Lab Prints y su asistente con IA. Encantada de anunciar que hoy atiendo yo.\n\nCuéntame qué quieres imprimir y le preparo tu solicitud a Rose, mi jefa. Estoy en periodo de prueba, así que me lo voy a tomar muy en serio.',
     chips: ['Quiero llaveros con nuestro logo', 'Es para un evento', '¿Cuánto cuesta?'],
-    ph: 'Escribe aquí…', send: 'Enviar', typing: 'Escribiendo…',
-    note: 'Las respuestas las genera una IA y pueden tener errores. Rose revisa cada solicitud.',
-    fail: 'Ahora mismo no puedo responder. Usa el formulario o escríbenos a hello@bananalab.store.', retry: 'Reintentar', form: 'Ir al formulario',
-    max: 'Hasta aquí llego por chat. Déjale el resto a Rose con el formulario.',
-    card: 'Tu solicitud', nombre: 'Nombre', email: 'Email', empresa: 'Empresa o evento', fecha: 'Fecha', piezas: 'Nº de piezas', idea: 'Tu idea',
+    ph: 'Escribe aquí…', send: 'Enviar', typing: 'Banana está escribiendo…',
+    note: 'Las respuestas las genera una IA y pueden tener errores. Rose, la jefa, revisa cada solicitud.',
+    fail: 'He tenido un problema técnico y no puedo responder. Usa el formulario o escríbenos a hello@bananalab.store.', retry: 'Reintentar', form: 'Ir al formulario',
+    max: 'Hasta aquí llegan mis competencias. Déjale el resto a Rose con el formulario.',
+    card: 'Informe para mi jefa', cardSub: 'Tu solicitud. Corrige lo que quieras.', nombre: 'Nombre', email: 'Email', empresa: 'Empresa o evento', fecha: 'Fecha', piezas: 'Nº de piezas', idea: 'Tu idea',
     submit: 'Enviar a Rose →', sending: 'Enviando…', bad: 'No se pudo enviar. Prueba otra vez o escríbenos a hello@bananalab.store.',
-    done: '¡Enviado! Rose te responde en 24-48 h laborables. Te llega ahora un correo: contéstalo con tu logo o una imagen de referencia.',
-    via: 'Solicitud hecha desde el chat de la web.',
+    done: 'Enviado. Encantada de anunciar mi primera gestión del día.\n\nRose te responde en 24-48 h laborables. Te llega ahora un correo: contéstalo con tu logo o una imagen de referencia.',
+    via: 'Solicitud recogida por Banana en el chat de la web.',
   } : {
-    open: 'Chat with us', title: 'Banana Bot', sub: 'Automated assistant', close: 'Close chat',
-    hello: 'Hi! I’m the automated assistant at Banana Lab Prints. Tell me what you have in mind and I’ll put together your quote request for Rose.',
+    open: 'Talk to Banana', title: 'Banana', sub: 'Employee no. 1, on probation', tag: 'AI assistant', close: 'Close chat',
+    hello: 'Hi, I’m Banana, employee no. 1 at Banana Lab Prints and its AI assistant. I’m thrilled to announce that I’m on duty today.\n\nTell me what you’d like printed and I’ll prepare your request for Rose, my boss. I’m on probation, so I’ll be taking this very seriously.',
     chips: ['We want keyrings with our logo', 'It’s for an event', 'How much is it?'],
-    ph: 'Type here…', send: 'Send', typing: 'Typing…',
-    note: 'Answers are written by AI and can be wrong. Rose reviews every request.',
-    fail: 'I can’t reply right now. Use the form or email us at hello@bananalab.store.', retry: 'Try again', form: 'Go to the form',
-    max: 'That’s as far as I can go in chat. Leave the rest to Rose with the form.',
-    card: 'Your request', nombre: 'Name', email: 'Email', empresa: 'Company or event', fecha: 'Date', piezas: 'No. of pieces', idea: 'Your idea',
+    ph: 'Type here…', send: 'Send', typing: 'Banana is typing…',
+    note: 'Answers are written by AI and can be wrong. Rose, the boss, reviews every request.',
+    fail: 'I’ve had a technical problem and can’t reply. Use the form or email us at hello@bananalab.store.', retry: 'Try again', form: 'Go to the form',
+    max: 'This is where my responsibilities end. Leave the rest to Rose with the form.',
+    card: 'Report for my boss', cardSub: 'Your quote request. Edit as you like.', nombre: 'Name', email: 'Email', empresa: 'Company or event', fecha: 'Date', piezas: 'No. of pieces', idea: 'Your idea',
     submit: 'Send to Rose →', sending: 'Sending…', bad: 'It could not be sent. Try again or email us at hello@bananalab.store.',
-    done: 'Sent! Rose will reply within 24-48 working hours. You’ll get an email now: answer it with your logo or a reference image.',
-    via: 'Solicitud hecha desde el chat de la web.',
+    done: 'Sent. Thrilled to announce my first achievement of the day.\n\nRose will reply within 24-48 working hours. You’ll get an email now: answer it with your logo or a reference image.',
+    via: 'Solicitud recogida por Banana en el chat de la web.',
   };
+  // Al final de la temporada de LinkedIn (4 de marzo de 2027) Banana pasa a ser fija: cambiar aquí "sub" y "hello", y lib/bot.js.
   const MAX_TURNS = 39;
-  const BANANA = '<svg viewBox="28 28 120 120" aria-hidden="true"><path d="M50.5 109H70V99.25H83V89.5H96V76.5H102.5V63.5H109V50.5H128.5V63.5H135V83H141.5V115.5H135V128.5H122V135H109V141.5H70V135H57V128.5H50.5V109Z" fill="#111214"/><path d="M57 115.5H76.5V105.75H89.5V96H102.5V83H109V70H115.5V63.5H122V70H128.5V89.5H135V109H128.5V122H115.5V128.5H102.5V135H76.5V128.5H63.5V122H57V115.5Z" fill="#FFDD00"/><path d="M63.5 122H89.5V115.5H109V109H122V96H128.5V89.5H135V109H128.5V122H115.5V128.5H102.5V135H76.5V128.5H63.5V122Z" fill="#FFB900"/></svg>';
+  const DIR = document.currentScript.src.replace(/[^/]*$/, '');
+  const STILL = DIR + 'banana.png';
+  const JUMP = matchMedia('(prefers-reduced-motion:reduce)').matches ? STILL : DIR + 'banana-salta.gif';
 
   // La demo sustituye estas dos funciones para no pasar por el servidor.
   const api = Object.assign({
@@ -44,27 +47,31 @@
 
   const css = document.createElement('style');
   css.textContent = `
-.bc-fab{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;padding:8px 18px 8px 8px;font:700 14px 'Inter Tight',sans-serif;cursor:pointer}
-.bc-fab svg,.bc-top svg{width:40px;height:40px;background:var(--blue);flex:none}
+.bc-fab{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--ink);color:#fff;border:0;padding:15px 18px 15px 76px;font:700 15px 'Inter Tight',sans-serif;cursor:pointer}
+.bc img{image-rendering:pixelated;display:block}
+.bc-fab img{position:absolute;left:12px;bottom:4px;height:80px;width:auto;image-rendering:pixelated;transition:transform .15s steps(3)}
+.bc-fab:hover img{transform:translateY(-8px)}
 .bc-fab[hidden],.bc[hidden]{display:none}
 .bc{position:fixed;right:20px;bottom:20px;z-index:51;width:390px;height:min(640px,calc(100dvh - 40px));display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);font:15px/1.4 'Inter Tight',sans-serif;color:var(--ink)}
-.bc-top{display:flex;align-items:center;gap:10px;background:var(--blue);padding:8px 8px 8px 10px;border-bottom:2px solid var(--ink)}
-.bc-top b{display:block;font-size:18px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
-.bc-top span{font-size:13px}
-.bc-x{margin-left:auto;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:inherit}
+.bc-top{position:relative;display:flex;align-items:flex-end;gap:14px;background:var(--lilac);padding:12px 12px 0 16px;border-bottom:2px solid var(--ink)}
+.bc-top img{height:92px;width:auto}
+.bc-top div{padding:0 34px 13px 0;min-width:0}
+.bc-top b{display:block;font-size:30px;font-weight:900;letter-spacing:-.05em;line-height:1}
+.bc-top span{display:block;font-size:14px;font-weight:600;line-height:1.25;margin-top:4px}
+.bc-top .bc-ai{display:inline-block;background:var(--ink);color:#fff;font-size:12px;padding:2px 7px;margin-top:7px}
+.bc-x{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:inherit}
 .bc-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}
 .bc-m{max-width:86%;padding:10px 13px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f2f2;align-self:flex-start;margin:0}
 .bc-m.me{background:var(--ink);color:#fff;align-self:flex-end}
 .bc-chips{display:flex;flex-wrap:wrap;gap:8px}
 .bc-chips button{font:600 14px 'Inter Tight',sans-serif;color:var(--ink);background:#fff;border:1px solid var(--ink);padding:9px 12px;cursor:pointer;text-align:left}
 .bc-chips button:hover{background:var(--blue)}
-.bc-dots{display:flex;gap:5px;padding:15px 13px}
-.bc-dots i{width:7px;height:7px;background:var(--ink);animation:bc 1s steps(2) infinite}
-.bc-dots i:nth-child(2){animation-delay:.2s}.bc-dots i:nth-child(3){animation-delay:.4s}
-@keyframes bc{50%{opacity:.2}}
+.bc-wait{display:flex;align-items:center;gap:6px;font-size:14px;color:#555;margin:0}
+.bc-wait img{height:64px;width:auto;margin:-6px -8px -4px -14px}
 .bc form{all:unset;box-sizing:border-box}
 .bc .bc-card{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;background:var(--pinkbg);border-top:6px solid var(--pink);padding:14px}
-.bc-card h3{margin:0;font-size:20px;font-weight:900;letter-spacing:-.03em}
+.bc-card h3{margin:0;font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.1}
+.bc-card .bc-sub{margin-top:-6px;font-weight:500}
 .bc-card h3,.bc-card .f,.bc-card p{grid-column:1/-1}
 .bc-card label{font-size:13px;text-transform:none}
 .bc-card .in{font-size:16px}
@@ -88,8 +95,7 @@
   }
 
   const fab = el('button', { className: 'bc-fab', type: 'button' });
-  fab.innerHTML = BANANA;
-  fab.append(T.open);
+  fab.append(el('img', { src: STILL, alt: '', width: 83, height: 139 }), T.open);
 
   const log = el('div', { className: 'bc-log' });
   log.setAttribute('role', 'log');
@@ -100,8 +106,8 @@
   const closeBtn = el('button', { className: 'bc-x', type: 'button', textContent: '×' });
   closeBtn.setAttribute('aria-label', T.close);
   const top = el('div', { className: 'bc-top' });
-  top.innerHTML = BANANA;
-  top.append(el('div', {}, el('b', { textContent: T.title }), el('span', { textContent: T.sub })), closeBtn);
+  top.append(el('img', { src: STILL, alt: '', width: 83, height: 139 }),
+    el('div', {}, el('b', { textContent: T.title }), el('span', { textContent: T.sub }), el('span', { className: 'bc-ai', textContent: T.tag })), closeBtn);
   const box = el('section', { className: 'bc', hidden: true }, top, log, bar, el('p', { className: 'bc-note', textContent: T.note }));
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', T.title);
@@ -145,8 +151,7 @@
   async function ask() {
     setBusy(true);
     showChips([]);
-    const dots = el('div', { className: 'bc-m bc-dots' }, el('i'), el('i'), el('i'));
-    dots.setAttribute('aria-label', T.typing);
+    const dots = el('p', { className: 'bc-wait' }, el('img', { src: JUMP, alt: '', width: 172, height: 163 }), T.typing);
     log.append(dots);
     toEnd();
     try {
@@ -206,7 +211,7 @@
     status.setAttribute('role', 'status');
     const go = el('button', { className: 'btn', type: 'submit', textContent: T.submit });
     card = el('form', { className: 'bc-card' },
-      el('h3', { textContent: T.card }),
+      el('h3', { textContent: T.card }), el('p', { className: 'bc-sub', textContent: T.cardSub }),
       field('nombre', 'input', { required: true, autocomplete: 'name', value: old.nombre || '', maxLength: 100 }),
       field('email', 'input', { required: true, type: 'email', autocomplete: 'email', value: old.email || '', maxLength: 254 }),
       field('empresa', 'input', { required: true, value: next.empresa, maxLength: 150 }, true),
