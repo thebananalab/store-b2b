@@ -218,7 +218,7 @@
       el('h3', { textContent: T.card }), el('p', { className: 'bc-sub', textContent: T.cardSub }),
       field('nombre', 'input', { required: true, autocomplete: 'name', value: old.nombre || '', maxLength: 100 }),
       field('email', 'input', { required: true, type: 'email', autocomplete: 'email', value: old.email || '', maxLength: 254 }),
-      field('empresa', 'input', { required: true, value: next.empresa, maxLength: 150 }, true),
+      field('empresa', 'input', { value: next.empresa, maxLength: 150 }, true),
       field('fecha', 'input', { value: next.fecha, maxLength: 100 }),
       field('piezas', 'input', { value: next.piezas, maxLength: 50 }),
       field('idea', 'textarea', { value: next.idea, maxLength: 3000 }, true),
@@ -287,7 +287,7 @@
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); start.requestSubmit(); }
     });
     // Con la zona de contacto a la vista el botón flotante sobra.
-    new IntersectionObserver(([e]) => fab.classList.toggle('bc-off', e.isIntersecting), { threshold: 0.3 }).observe(start.closest('section'));
+    new IntersectionObserver(([e]) => fab.classList.toggle('bc-off', e.isIntersecting), { threshold: 0.1 }).observe(start.closest('section'));
   }
   bar.addEventListener('submit', e => {
     e.preventDefault();

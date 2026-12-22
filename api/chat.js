@@ -9,6 +9,23 @@ const MODEL = process.env.CHAT_MODEL || 'claude-opus-5-6';
 const MAX_MESSAGES = 40;
 const MAX_CHARS = 3000;
 
+// Freno sencillo contra abusos: cuenta por visitante en la memoria de cada servidor, así que es aproximado.
+// El tope de gasto de verdad es el saldo de la cuenta de Claude.
+const WINDOW_MS = 10 * 60_000;
+const MAX_PER_WINDOW = 30;
+const seen = new Map();
+
+function tooMany(ip) {
+  const now = Date.now();
+  if (seen.size > 5000) for (const [k, v] of seen) if (v.until < now) seen.delete(k);
+  const entry = seen.get(ip);
+  if (!entry || entry.until < now) {
+    seen.set(ip, { count: 1, until: now + WINDOW_MS });
+    return false;
+  }
+  return ++entry.count > MAX_PER_WINDOW;
+}
+
 let client;
 
 // La conversación llega del navegador: solo se aceptan turnos alternos de texto que empiezan y acaban en la persona.
@@ -39,6 +56,7 @@ module.exports = async function handler(req, res) {
   try { body = req.body; } catch { body = null; }
   const messages = readMessages(body && body.messages);
   if (!messages) return res.status(400).json({ ok: false });
+  if (tooMany(req.headers['x-real-ip'] || '')) return res.status(429).json({ ok: false });
   if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ ok: false });
 
   try {
