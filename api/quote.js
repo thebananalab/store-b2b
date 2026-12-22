@@ -59,7 +59,7 @@ function noticeEmail(lead, replied) {
   return {
     subject: `Nuevo presupuesto · ${lead.empresa}`,
     ...render([
-      ...rows,
+      rows.join('\n'),
       replied ? 'Respuesta automática: enviada.' : 'Respuesta automática: NO se pudo enviar. Comprueba el email y escríbele tú.',
       'Pulsa Responder para escribir directamente al cliente.',
     ], 'es'),
