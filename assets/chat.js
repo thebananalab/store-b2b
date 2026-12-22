@@ -53,7 +53,7 @@
 .bc-fab img{height:150px;width:auto;margin:0 -10px -10px;image-rendering:pixelated}
 .bc-fab:hover span{background:var(--blue);color:var(--ink)}
 .bc-fab[hidden],.bc[hidden]{display:none}
-.bc{position:fixed;right:20px;bottom:20px;z-index:51;width:390px;height:min(640px,calc(100dvh - 40px));display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);font:15px/1.4 'Inter Tight',sans-serif;color:var(--ink)}
+.bc{position:fixed;right:20px;bottom:20px;z-index:51;color-scheme:light;width:390px;height:min(640px,calc(100dvh - 40px));display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);font:15px/1.4 'Inter Tight',sans-serif;color:var(--ink)}
 .bc-top{position:relative;display:flex;align-items:flex-end;gap:14px;background:var(--lilac);padding:12px 12px 0 16px;border-bottom:2px solid var(--ink)}
 .bc-top img{height:92px;width:auto}
 .bc-top div{padding:0 34px 13px 0;min-width:0}
@@ -75,7 +75,7 @@
 .bc-card .bc-sub{margin-top:-6px;font-weight:500}
 .bc-card h3,.bc-card .f,.bc-card p{grid-column:1/-1}
 .bc-card label{font-size:13px;text-transform:none}
-.bc-card .in{font-size:16px}
+.bc-card .in{font-size:16px;color:var(--ink)}
 .bc-card textarea.in{min-height:64px}
 .bc-card p{margin:0;font-size:14px;font-weight:600}
 .bc-card p:empty{display:none}
