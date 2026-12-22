@@ -47,10 +47,11 @@
 
   const css = document.createElement('style');
   css.textContent = `
-.bc-fab{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--ink);color:#fff;border:0;padding:15px 18px 15px 76px;font:700 15px 'Inter Tight',sans-serif;cursor:pointer}
+.bc-fab{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;align-items:center;background:none;color:#fff;border:0;padding:0;font:700 15px 'Inter Tight',sans-serif;cursor:pointer}
+.bc-fab span{background:var(--ink);padding:9px 14px}
 .bc img{image-rendering:pixelated;display:block}
-.bc-fab img{position:absolute;left:12px;bottom:4px;height:80px;width:auto;image-rendering:pixelated;transition:transform .15s steps(3)}
-.bc-fab:hover img{transform:translateY(-8px)}
+.bc-fab img{height:150px;width:auto;margin:0 -10px -10px;image-rendering:pixelated}
+.bc-fab:hover span{background:var(--blue);color:var(--ink)}
 .bc-fab[hidden],.bc[hidden]{display:none}
 .bc{position:fixed;right:20px;bottom:20px;z-index:51;width:390px;height:min(640px,calc(100dvh - 40px));display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);font:15px/1.4 'Inter Tight',sans-serif;color:var(--ink)}
 .bc-top{position:relative;display:flex;align-items:flex-end;gap:14px;background:var(--lilac);padding:12px 12px 0 16px;border-bottom:2px solid var(--ink)}
@@ -85,7 +86,7 @@
 .bc button:disabled{opacity:.45;cursor:default}
 .bc button:focus-visible,.bc-fab:focus-visible{outline:3px solid #2f6fd0;outline-offset:2px}
 .bc-note{font-size:12px;padding:6px 14px 8px;margin:0;color:#555}
-@media (max-width:520px){.bc{inset:auto 0 0 0;width:auto;height:min(88dvh,680px);border-width:2px 0 0}}`;
+@media (max-width:520px){.bc-fab{right:8px;bottom:10px;font-size:14px}.bc-fab span{padding:7px 10px}.bc-fab img{height:84px;margin-bottom:-6px}.bc{inset:auto 0 0 0;width:auto;height:min(88dvh,680px);border-width:2px 0 0}}`;
   document.head.append(css);
 
   function el(tag, props, ...kids) {
@@ -95,7 +96,7 @@
   }
 
   const fab = el('button', { className: 'bc-fab', type: 'button' });
-  fab.append(el('img', { src: STILL, alt: '', width: 83, height: 139 }), T.open);
+  fab.append(el('img', { src: JUMP, alt: '', width: 172, height: 163 }), el('span', { textContent: T.open }));
 
   const log = el('div', { className: 'bc-log' });
   log.setAttribute('role', 'log');
