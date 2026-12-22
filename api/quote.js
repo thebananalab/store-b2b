@@ -55,9 +55,9 @@ function noticeEmail(lead, replied) {
   const rows = [
     ['Nombre', lead.nombre], ['Email', lead.email], ['Empresa o evento', lead.empresa], ['Fecha', lead.fecha],
     ['Piezas', lead.piezas], ['Idioma', lead.lang === 'en' ? 'Inglés' : 'Español'], ['Idea', lead.idea],
-  ].map(([k, v]) => `${k}: ${v || '(sin indicar)'}`);
+  ].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
   return {
-    subject: `Nuevo presupuesto · ${lead.empresa}`,
+    subject: `Nuevo presupuesto · ${lead.empresa || lead.nombre}`,
     ...render([
       rows.join('\n'),
       replied ? 'Respuesta automática: enviada.' : 'Respuesta automática: NO se pudo enviar. Comprueba el email y escríbele tú.',
@@ -102,7 +102,7 @@ module.exports = async function handler(req, res) {
 
   const lead = { lang: body.lang === 'en' ? 'en' : 'es' };
   for (const [key, max] of Object.entries(LIMITS)) lead[key] = clean(body[key], max, key === 'idea');
-  if (!lead.nombre || !lead.empresa || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(lead.email)) {
+  if (!lead.nombre || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(lead.email)) {
     return res.status(400).json({ ok: false });
   }
   if (!process.env.RESEND_API_KEY) return res.status(503).json({ ok: false });
