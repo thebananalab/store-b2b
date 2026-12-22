@@ -2,8 +2,8 @@
 // Variables de entorno en Vercel: RESEND_API_KEY (obligatoria), QUOTE_FROM y QUOTE_TO (opcionales).
 // Si algo falla responde con error y la web envía la solicitud por Formspree.
 
-const FROM = process.env.QUOTE_FROM || 'Banana Lab Prints <hello@bananalab.studio>';
-const TO = process.env.QUOTE_TO || 'hello@bananalab.studio';
+const FROM = process.env.QUOTE_FROM || 'Banana Lab Prints <hello@bananalab.store>';
+const TO = process.env.QUOTE_TO || 'hello@bananalab.store';
 const MIN_PIECES = 20;
 const LIMITS = { nombre: 100, email: 254, empresa: 150, fecha: 100, piezas: 50, idea: 4000 };
 
