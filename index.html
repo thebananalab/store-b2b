@@ -287,10 +287,8 @@ textarea.in{min-height:80px;resize:vertical}
     <form id="lead" action="https://formspree.io/f/xoewlzwd" method="POST" aria-label="Pedir presupuesto">
       <input type="hidden" name="_subject" value="Nuevo presupuesto evento · Banana Lab"><label>Nombre<input class="in" id="nombre" name="nombre" type="text" autocomplete="name" required></label>
       <label>Email<input class="in" id="email" name="email" type="email" autocomplete="email" required></label>
-      <label class="full">Empresa o evento<input class="in" id="empresa" name="empresa" type="text" required></label>
-      <label>Fecha del evento<input class="in" id="fecha" name="fecha" type="text" placeholder="p. ej. 15 de marzo"></label>
-      <label>Nº de piezas (mín. 20)<input class="in" id="piezas" name="piezas" type="text" inputmode="numeric"></label>
-      <label class="full">Tu idea<textarea class="in" id="idea" name="idea" placeholder="Logo, mascota, colores, qué tipo de pieza…"></textarea></label>
+      <label class="full">Nº de piezas (mín. 20)<input class="in" id="piezas" name="piezas" type="text" inputmode="numeric"></label>
+      <label class="full">Qué necesitas y para cuándo<textarea class="in" id="idea" name="idea" placeholder="p. ej. llaveros con nuestro logo para un evento el 15 de marzo" required></textarea></label>
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <div class="full"><button class="btn" type="submit" id="send">Pedir presupuesto →</button></div>
       <div id="msg" role="status" aria-live="polite"></div>
