@@ -273,6 +273,7 @@ textarea.in{min-height:80px;resize:vertical}
       <label>Event date<input class="in" id="fecha" name="fecha" type="text" placeholder="e.g. 15 March"></label>
       <label>Number of pieces (min. 20)<input class="in" id="piezas" name="piezas" type="text" inputmode="numeric"></label>
       <label class="full">Your idea<textarea class="in" id="idea" name="idea" placeholder="Logo, mascot, colours, what kind of piece…"></textarea></label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <div class="full"><button class="btn" type="submit" id="send">Get a quote →</button></div>
       <div id="msg" role="status" aria-live="polite"></div>
     </form>
@@ -285,13 +286,22 @@ textarea.in{min-height:80px;resize:vertical}
 
 <script>
 const form=document.getElementById('lead'),msg=document.getElementById('msg'),btn=document.getElementById('send');
-const ENDPOINT='https://formspree.io/f/xoewlzwd';
+const BACKUP='https://formspree.io/f/xoewlzwd';
+async function enviar(){
+  const data=new FormData(form);
+  try{
+    const r=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(data),lang:document.documentElement.lang})});
+    if(r.ok)return true;
+  }catch(err){}
+  if(data.get('_gotcha'))return true;
+  const r=await fetch(BACKUP,{method:'POST',body:data,headers:{'Accept':'application/json'}});
+  return r.ok;
+}
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   btn.disabled=true;msg.textContent='Sending…';
   try{
-    const r=await fetch(ENDPOINT,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
-    if(r.ok){form.reset();msg.textContent='Received! We\'ll get back to you within 24-48 working hours.';}
+    if(await enviar()){form.reset();msg.textContent='Received! We\'ll get back to you within 24-48 working hours.';}
     else throw new Error('x');
   }catch(err){
     msg.textContent='Could not send. Please email us at hello@bananalab.studio and we\'ll sort it out.';
