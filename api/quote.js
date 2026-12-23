@@ -5,7 +5,7 @@
 const FROM = process.env.QUOTE_FROM || 'Banana Lab Prints <hello@bananalab.store>';
 const TO = process.env.QUOTE_TO || 'hello@bananalab.store';
 const MIN_PIECES = 20;
-const LIMITS = { nombre: 100, email: 254, empresa: 150, fecha: 100, piezas: 50, idea: 4000 };
+const LIMITS = { nombre: 100, apellido: 100, email: 254, empresa: 150, fecha: 100, piezas: 50, idea: 4000 };
 
 const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -53,11 +53,11 @@ function clientEmail(lead) {
 
 function noticeEmail(lead, replied) {
   const rows = [
-    ['Nombre', lead.nombre], ['Email', lead.email], ['Empresa o evento', lead.empresa], ['Fecha', lead.fecha],
+    ['Nombre', `${lead.nombre} ${lead.apellido}`.trim()], ['Email', lead.email], ['Empresa o evento', lead.empresa], ['Fecha', lead.fecha],
     ['Piezas', lead.piezas], ['Idioma', lead.lang === 'en' ? 'Inglés' : 'Español'], ['Idea', lead.idea],
   ].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
   return {
-    subject: `Nuevo presupuesto · ${lead.empresa || lead.nombre}`,
+    subject: `Nuevo presupuesto · ${lead.empresa || `${lead.nombre} ${lead.apellido}`.trim()}`,
     ...render([
       rows.join('\n'),
       replied ? 'Respuesta automática: enviada.' : 'Respuesta automática: NO se pudo enviar. Comprueba el email y escríbele tú.',
