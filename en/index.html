@@ -267,10 +267,13 @@ textarea.in{min-height:80px;resize:vertical}
       <img class="hop" src="/assets/banana-salta.gif" alt="Pixel art banana jumping" width="260" height="248">
     </div>
     <form id="lead" action="https://formspree.io/f/xoewlzwd" method="POST" aria-label="Request a quote">
-      <input type="hidden" name="_subject" value="New event quote request · Banana Lab"><label>Name<input class="in" id="nombre" name="nombre" type="text" autocomplete="name" required></label>
-      <label>Email<input class="in" id="email" name="email" type="email" autocomplete="email" required></label>
-      <label class="full">Number of pieces (min. 20)<input class="in" id="piezas" name="piezas" type="text" inputmode="numeric"></label>
-      <label class="full">What you need and by when<textarea class="in" id="idea" name="idea" placeholder="e.g. keychains with our logo for an event on 15 March" required></textarea></label>
+      <input type="hidden" name="_subject" value="New event quote request · Banana Lab"><label>First name *<input class="in" id="nombre" name="nombre" type="text" autocomplete="given-name" required></label>
+      <label>Last name *<input class="in" id="apellido" name="apellido" type="text" autocomplete="family-name" required></label>
+      <label class="full">Email *<input class="in" id="email" name="email" type="email" autocomplete="email" required></label>
+      <label class="full">Company or event<input class="in" id="empresa" name="empresa" type="text"></label>
+      <label>Event date<input class="in" id="fecha" name="fecha" type="text" placeholder="e.g. 15 March"></label>
+      <label>Number of pieces (min. 20)<input class="in" id="piezas" name="piezas" type="text" inputmode="numeric"></label>
+      <label class="full">Your idea<textarea class="in" id="idea" name="idea" placeholder="Logo, mascot, colours, what kind of piece…"></textarea></label>
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <div class="full"><button class="btn" type="submit" id="send">Get a quote →</button></div>
       <div id="msg" role="status" aria-live="polite"></div>
