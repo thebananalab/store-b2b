@@ -9,7 +9,7 @@
     note: 'Las respuestas las genera una IA y pueden tener errores. Rose, la jefa, revisa cada solicitud.',
     fail: 'He tenido un problema técnico y no puedo responder. Usa el formulario o escríbenos a hello@bananalab.store.', retry: 'Reintentar', form: 'Ir al formulario',
     max: 'Hasta aquí llegan mis competencias. Déjale el resto a Rose con el formulario.',
-    card: 'Informe para mi jefa', cardSub: 'Tu solicitud. Corrige lo que quieras.', nombre: 'Nombre', email: 'Email', empresa: 'Empresa o evento', fecha: 'Fecha', piezas: 'Nº de piezas', idea: 'Tu idea',
+    card: 'Informe para mi jefa', cardSub: 'Tu solicitud. Corrige lo que quieras. Los campos con * son obligatorios.', nombre: 'Nombre', apellido: 'Apellido', email: 'Email', empresa: 'Empresa o evento', fecha: 'Fecha', piezas: 'Nº de piezas', idea: 'Tu idea',
     submit: 'Enviar a Rose →', sending: 'Enviando…', bad: 'No se pudo enviar. Prueba otra vez o escríbenos a hello@bananalab.store.',
     done: 'Enviado. Encantada de anunciar mi primera gestión del día.\n\nRose te responde en 24-48 h laborables. Te llega ahora un correo: contéstalo con tu logo o una imagen de referencia.',
     via: 'Solicitud recogida por Banana en el chat de la web.',
@@ -21,7 +21,7 @@
     note: 'Answers are written by AI and can be wrong. Rose, the boss, reviews every request.',
     fail: 'I’ve had a technical problem and can’t reply. Use the form or email us at hello@bananalab.store.', retry: 'Try again', form: 'Go to the form',
     max: 'This is where my responsibilities end. Leave the rest to Rose with the form.',
-    card: 'Report for my boss', cardSub: 'Your quote request. Edit as you like.', nombre: 'Name', email: 'Email', empresa: 'Company or event', fecha: 'Date', piezas: 'No. of pieces', idea: 'Your idea',
+    card: 'Report for my boss', cardSub: 'Your quote request. Edit as you like. Fields with * are required.', nombre: 'First name', apellido: 'Last name', email: 'Email', empresa: 'Company or event', fecha: 'Date', piezas: 'No. of pieces', idea: 'Your idea',
     submit: 'Send to Rose →', sending: 'Sending…', bad: 'It could not be sent. Try again or email us at hello@bananalab.store.',
     done: 'Sent. Thrilled to announce my first achievement of the day.\n\nRose will reply within 24-48 working hours. You’ll get an email now: answer it with your logo or a reference image.',
     via: 'Solicitud recogida por Banana en el chat de la web.',
@@ -209,15 +209,16 @@
     filled = next;
     const field = (name, tag, props, wide) => {
       const i = el(tag, { className: 'in', name, ...props });
-      return el('label', { className: wide ? 'f' : '' }, T[name], i);
+      return el('label', { className: wide ? 'f' : '' }, props.required ? `${T[name]} *` : T[name], i);
     };
     const status = el('p');
     status.setAttribute('role', 'status');
     const go = el('button', { className: 'btn', type: 'submit', textContent: T.submit });
     card = el('form', { className: 'bc-card' },
       el('h3', { textContent: T.card }), el('p', { className: 'bc-sub', textContent: T.cardSub }),
-      field('nombre', 'input', { required: true, autocomplete: 'name', value: old.nombre || '', maxLength: 100 }),
-      field('email', 'input', { required: true, type: 'email', autocomplete: 'email', value: old.email || '', maxLength: 254 }),
+      field('nombre', 'input', { required: true, autocomplete: 'given-name', value: old.nombre || '', maxLength: 100 }),
+      field('apellido', 'input', { required: true, autocomplete: 'family-name', value: old.apellido || '', maxLength: 100 }),
+      field('email', 'input', { required: true, type: 'email', autocomplete: 'email', value: old.email || '', maxLength: 254 }, true),
       field('empresa', 'input', { value: next.empresa, maxLength: 150 }, true),
       field('fecha', 'input', { value: next.fecha, maxLength: 100 }),
       field('piezas', 'input', { value: next.piezas, maxLength: 50 }),
