@@ -1,5 +1,6 @@
 // Recibe el formulario de presupuesto, responde al cliente y avisa a Banana Lab.
-// Variables de entorno en Vercel: RESEND_API_KEY (obligatoria), QUOTE_FROM y QUOTE_TO (opcionales).
+// Variables de entorno en Vercel: RESEND_API_KEY (obligatoria), QUOTE_FROM y QUOTE_TO (opcionales),
+// SHEETS_URL (opcional: dirección del script de la hoja de clientes; quien la tenga puede añadir filas).
 // Si algo falla responde con error y la web envía la solicitud por Formspree.
 
 const FROM = process.env.QUOTE_FROM || 'Banana Lab Prints <hello@bananalab.store>';
@@ -51,7 +52,7 @@ function clientEmail(lead) {
   return { subject, ...render(blocks.filter(Boolean), es ? 'es' : 'en') };
 }
 
-function noticeEmail(lead, replied) {
+function noticeEmail(lead, replied, saved) {
   const rows = [
     ['Nombre', `${lead.nombre} ${lead.apellido}`.trim()], ['Email', lead.email], ['Empresa o evento', lead.empresa], ['Fecha', lead.fecha],
     ['Piezas', lead.piezas], ['Idioma', lead.lang === 'en' ? 'Inglés' : 'Español'], ['Idea', lead.idea],
@@ -61,8 +62,10 @@ function noticeEmail(lead, replied) {
     ...render([
       rows.join('\n'),
       replied ? 'Respuesta automática: enviada.' : 'Respuesta automática: NO se pudo enviar. Comprueba el email y escríbele tú.',
+      saved === true && 'Hoja de clientes: guardado.',
+      saved === false && 'Hoja de clientes: NO se ha podido confirmar. Mira si está la fila y, si no, añádela tú.',
       'Pulsa Responder para escribir directamente al cliente.',
-    ], 'es'),
+    ].filter(Boolean), 'es'),
   };
 }
 
@@ -88,6 +91,22 @@ async function send(message) {
   if (!r.ok) throw new Error(`Resend ${r.status}`);
 }
 
+// Añade la solicitud a la hoja de clientes. Devuelve null si no hay hoja conectada, y nunca lanza:
+// si la hoja falla, los correos salen igual.
+async function saveRow(lead) {
+  const url = process.env.SHEETS_URL;
+  if (!url) return null;
+  try {
+    // Apps Script contesta con una redirección y, cuando falla, con una página HTML y estado 200.
+    const r = await fetch(url.trim(), { method: 'POST', body: JSON.stringify(lead), signal: AbortSignal.timeout(8000) });
+    if ((await r.json()).ok !== true) throw new Error('respuesta inesperada');
+    return true;
+  } catch (err) {
+    console.error('Hoja de clientes:', err.name);
+    return false;
+  }
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -107,6 +126,7 @@ module.exports = async function handler(req, res) {
   }
   if (!process.env.RESEND_API_KEY) return res.status(503).json({ ok: false });
 
+  const saving = saveRow(lead);
   let replied = true;
   try {
     await send({ to: [lead.email], reply_to: TO, ...clientEmail(lead) });
@@ -115,7 +135,7 @@ module.exports = async function handler(req, res) {
     console.error('Respuesta automática no enviada:', err.message);
   }
   try {
-    await send({ to: [TO], reply_to: lead.email, ...noticeEmail(lead, replied) });
+    await send({ to: [TO], reply_to: lead.email, ...noticeEmail(lead, replied, await saving) });
   } catch (err) {
     console.error('Aviso no enviado:', err.message);
     return res.status(502).json({ ok: false });
