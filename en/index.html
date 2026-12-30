@@ -51,6 +51,9 @@ a{color:inherit}
 <style>
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
 header img{height:42px;width:auto;display:block}
+.sec{display:flex;gap:22px;margin-right:auto;margin-left:14px;font-size:12px;font-weight:700;text-transform:uppercase}.sec a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}.sec a:hover,.sec a[aria-current]{border-bottom-color:var(--ink)}
+header.w{padding-top:18px;padding-bottom:18px}
+@media (max-width:760px){header{flex-wrap:wrap}header{gap:10px!important}header img{height:34px!important}header .hr{gap:10px}.hr .btn{padding:10px;font-size:11px;letter-spacing:0}.sec{order:3;width:100%;margin:0;border-top:1px solid var(--line);padding-top:8px}}
 .hr{display:flex;align-items:center;gap:18px}
 .lang{display:flex;gap:10px;font-size:11px;font-weight:700;text-transform:uppercase}
 .lang a{text-decoration:none;opacity:.45;padding-bottom:2px;border-bottom:2px solid transparent}
@@ -65,6 +68,7 @@ header img{height:42px;width:auto;display:block}
 </style>
 <header class="w">
   <a href="#top" aria-label="Banana Lab"><img src="/assets/logo-banana-lab.svg" alt="Banana Lab" width="138" height="42"></a>
+  <nav class="sec" aria-label="Sections"><a href="/en/" aria-current="page">Companies</a><a href="/tienda/" hreflang="es">Shop</a></nav>
   <div class="hr"><nav class="lang" aria-label="Language"><a href="/" hreflang="es" lang="es">ES</a><a href="/en/" hreflang="en" aria-current="page">EN</a></nav><a class="btn" href="#contacto">Get a quote</a></div>
 </header>
 <section class="hero" id="top">

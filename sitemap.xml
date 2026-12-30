@@ -56,4 +56,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.bananalab.store/en/event-merch/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bananalab.store/merchandising-eventos/"/>
   </url>
+  <url>
+    <loc>https://www.bananalab.store/tienda/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.bananalab.store/tienda/soporte-ojitos/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.bananalab.store/tienda/soporte-topos/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.bananalab.store/tienda/bloom/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
 </urlset>
