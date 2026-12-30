@@ -1,0 +1,3 @@
+# Las direcciones de prueba de Cloudflare no deben salir en Google.
+https://:project.:account.workers.dev/*
+  X-Robots-Tag: noindex

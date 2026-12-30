@@ -1,0 +1,14 @@
+// Configuración de Cloudflare (Workers, plan gratuito). Vercel no usa este archivo.
+// Las páginas se sirven directamente y sin límite; el Worker solo se ejecuta para /api/* y direcciones que no existen.
+// Clave secreta que hay que guardar en Cloudflare: RESEND_API_KEY.
+{
+  "name": "bananalab-store",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": true,
+  "keep_vars": true,
+  "assets": { "directory": "./" },
+  "observability": { "enabled": true }
+}
