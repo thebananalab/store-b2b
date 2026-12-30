@@ -1,0 +1,10 @@
+# Lo que Cloudflare NO debe publicar como página.
+.*
+/api
+/lib
+/worker
+/node_modules
+/wrangler.jsonc
+/package.json
+/package-lock.json
+*.md
