@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Tu pedido | Banana Lab</title>
+<meta name="description" content="Revisa tu bolsa y elige la entrega.">
+<link rel="canonical" href="https://www.bananalab.store/tienda/pago/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7B4C4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Banana Lab">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Tu pedido | Banana Lab">
+<meta property="og:description" content="Revisa tu bolsa y elige la entrega.">
+<meta property="og:url" content="https://www.bananalab.store/tienda/pago/">
+<meta property="og:image" content="https://www.bananalab.store/assets/bloom-catalogo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tienda.css">
+<script type="module" src="/assets/tienda.js"></script>
+</head>
+<body>
+<header class="w cab">
+  <a href="/tienda/" aria-label="Banana Lab, tienda"><img src="/assets/logo-banana-lab.svg" alt="Banana Lab" width="138" height="42"></a>
+  <nav class="sec" aria-label="Secciones"><a href="/">Empresas</a><a href="/tienda/" aria-current="true">Tienda</a></nav>
+  <nav class="aux" aria-label="Tienda"><a href="/tienda/#catalogo">Catálogo</a><a href="/tienda/#faq">FAQ</a><button type="button" data-abrir-bolsa>Bolsa <span data-n>(0)</span></button></nav>
+</header>
+<main>
+<div class="w pago">
+  <form id="pago">
+    <h1 class="mega">Tu pedido</h1>
+    <h2 class="h2">Entrega</h2>
+    <label class="radio"><input type="radio" name="entrega" value="envio" checked><span>Envío estándar a península<small><span data-dato="plazo"></span></small></span><span data-dato="envio"></span></label>
+    <label class="radio"><input type="radio" name="entrega" value="recogida"><span>Recogida en mano (Barcelona)<small>Quedamos y te lo damos</small></span><span>0 €</span></label>
+    <h2 class="h2">Datos y pago</h2>
+    <p style="margin:6px 0 0;max-width:560px">En el siguiente paso, en la página segura de Stripe, pones tus datos y pagas. Nosotros no vemos ni guardamos tu tarjeta.</p>
+    <label class="acepta"><input type="checkbox" id="acepta" required><span>He leído y acepto las condiciones de venta y devolución <span class="pte" data-condiciones>página por escribir</span></span></label>
+    <button class="big" type="submit">Ir a pagar →</button>
+    <p id="msg" role="status"></p>
+  </form>
+  <aside class="resumen" aria-label="Resumen del pedido">
+    <h2>Tu bolsa<sup data-n></sup></h2>
+    <div data-lineas></div>
+    <div data-llena>
+      <div class="cu"><div class="l"><span>Envío</span><span data-envio></span></div></div>
+      <div class="l tot"><span>Total</span><span data-final></span></div>
+      <p class="nota" style="margin-top:6px">IVA incluido</p>
+    </div>
+  </aside>
+</div>
+</main>
+<footer class="pie"><div class="w">
+  <div class="f sm"><span>¿Tienes una idea? Escríbenos</span><a href="mailto:hello@bananalab.store">hello@bananalab.store</a></div>
+  <div class="mega" aria-hidden="true">Banana Lab</div>
+  <div class="f sm"><span>© 2026 Banana Lab</span><span>Hecho capa a capa</span></div>
+</div></footer>
+</body>
+</html>
